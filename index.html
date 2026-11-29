@@ -1,205 +1,123 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أسماك ابن حميدو - الشرقاوي | IBN HAMIDO FISH</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أسماك ابن حميدو</title>
+    
+    <!-- PWA Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ============ INTRO SCREEN ============ -->
-<div id="intro">
-  <div class="intro-glow"></div>
-  <div class="intro-particles" id="particles"></div>
-  <div class="intro-content">
-    <div class="intro-fish">🐟</div>
-    <h1 class="intro-title">ابن حميدو</h1>
-    <p class="intro-sub">IBN HAMIDO FISH</p>
-    <div class="intro-divider"></div>
-    <button class="enter-btn" onclick="enterSite()"><span>🍽️ ادخل المطعم</span></button>
-  </div>
-</div>
+    <!-- شاشة البداية -->
+    <div id="intro-screen">
+        <img src="images/logo.png" class="intro-logo" alt="Logo" onerror="this.src='images/icon-512.png'">
+        <button class="enter-btn" onclick="enterApp()">ادخل المطعم</button>
+    </div>
 
-<!-- ============ MAIN APP ============ -->
-<div id="app">
-
-<!-- HEADER -->
-<header id="header">
-  <nav class="nav">
-    <div class="logo">
-      <div class="logo-icon">🐟</div>
-      <div class="logo-text">
-        <h1>ابن حميدو</h1>
-        <p>IBN HAMIDO FISH</p>
-      </div>
-    </div>
-    <ul class="nav-links">
-      <li><a href="#home">الرئيسية</a></li>
-      <li><a href="#menu">المنيو</a></li>
-      <li><a href="#contact">تواصل معنا</a></li>
-    </ul>
-    <button class="cart-btn" onclick="openCart()">
-      <span>🛒</span> السلة
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
-  </nav>
-</header>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="hero-badge">⭐ طازج يومياً من البحر</span>
-    <h2>أشهى <span class="gold-text">الأسماك والمأكولات البحرية</span><br>في زهرة العاصمة</h2>
-    <p>أسماك ابن حميدو - الشرقاوي | جودة تستحق التجربة، طعم يفضل في الذاكرة</p>
-    <div class="hero-actions">
-      <a href="#menu" class="btn-gold">🛒 اطلب الآن</a>
-      <a href="#contact" class="btn-ghost">📍 موقعنا</a>
-    </div>
-    <div class="hero-stats">
-      <div><strong>100%</strong><span>طازج يومياً</span></div>
-      <div><strong>+20</strong><span>صنف مميز</span></div>
-      <div><strong>⭐ 4.9</strong><span>تقييم العملاء</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- MENU -->
-<section class="section" id="menu">
-  <div class="section-title">
-    <span class="eyebrow">PRICE LIST 2026</span>
-    <h3>منيو ابن حميدو</h3>
-    <div class="line"></div>
-  </div>
-  <div class="tabs" id="tabs"></div>
-  <div class="grid" id="products"></div>
-</section>
-
-<!-- CONTACT -->
-<section class="section" id="contact" style="background:linear-gradient(135deg,#111118,#181822);border-radius:30px;margin:40px auto;max-width:1300px;border:1px solid rgba(212,175,55,.2)">
-  <div class="section-title">
-    <span class="eyebrow">CONTACT US</span>
-    <h3>اطلب أو زورنا</h3>
-    <div class="line"></div>
-  </div>
-  <div class="contact-grid">
-    <div class="contact-card">
-      <div class="contact-icon">📞</div>
-      <h4>اتصل بنا</h4>
-      <p>01028080442<br>01092064825<br>01002507315</p>
-    </div>
-    <div class="contact-card">
-      <div class="contact-icon">📍</div>
-      <h4>العنوان</h4>
-      <p>زهرة العاصمة<br>بجوار هايبر زاد</p>
-    </div>
-    <div class="contact-card">
-      <div class="contact-icon">💬</div>
-      <h4>واتساب</h4>
-      <p>متاح يومياً<br>من 10 صباحاً حتى 12 مساءً</p>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h4>🐟 ابن حميدو</h4>
-      <p>أسماك ابن حميدو - الشرقاوي</p>
-      <p>طازج يومياً، طعم لا يُنسى</p>
-    </div>
-    <div class="footer-col">
-      <h4>روابط سريعة</h4>
-      <a href="#home">الرئيسية</a>
-      <a href="#menu">المنيو</a>
-      <a href="#contact">تواصل معنا</a>
-    </div>
-    <div class="footer-col">
-      <h4>للطلبات</h4>
-      <p>01028080442</p>
-      <p>01092064825</p>
-      <p>01002507315</p>
-    </div>
-    <div class="footer-col">
-      <h4>العنوان</h4>
-      <p>زهرة العاصمة</p>
-      <p>بجوار هايبر زاد</p>
-      <div class="social">
-        <a href="#" title="واتساب">💬</a>
-        <a href="#" title="فيسبوك">📘</a>
-        <a href="#" title="انستجرام">📷</a>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">© 2026 أسماك ابن حميدو - الشرقاوي | جميع الحقوق محفوظة</div>
-</footer>
-
-<!-- CART OVERLAY -->
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
-
-<!-- CART PANEL -->
-<div class="cart-panel" id="cartPanel">
-  <div class="cart-header">
-    <h3>🛒 سلة الطلبات</h3>
-    <button class="close-cart" onclick="closeCart()">✕</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-footer">
-    <div class="total-row">
-      <span>الإجمالي</span>
-      <strong id="cartTotal">0 جنيه</strong>
-    </div>
-    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()">✅ تأكيد الطلب</button>
-  </div>
-</div>
-
-<!-- CHECKOUT MODAL -->
-<div class="modal" id="checkoutModal">
-  <div class="modal-bg" onclick="closeCheckout()"></div>
-  <div class="modal-box">
-    <div class="modal-head">
-      <button class="modal-close" onclick="closeCheckout()">✕</button>
-      <h3>📝 تفاصيل الطلب</h3>
-      <p>املأ البيانات وهنتواصل معاك لتأكيد الطلب</p>
-    </div>
-    <div class="modal-body">
-      <form id="orderForm" onsubmit="submitOrder(event)">
-        <div class="field">
-          <label>الاسم بالكامل <span class="req">*</span></label>
-          <input type="text" id="fName" placeholder="اكتب اسمك" required>
+    <!-- الهيدر -->
+    <header class="app-header" id="main-header">
+        <div class="header-right">
+            <img src="images/icon-192.png" class="header-logo-img" alt="Logo" onerror="this.src='images/logo.png'">
+            <span class="header-title">ابن حميدو</span>
         </div>
-        <div class="field">
-          <label>رقم الموبايل <span class="req">*</span></label>
-          <input type="tel" id="fPhone" placeholder="01xxxxxxxxx" required>
+        <div class="header-left">
+            <button class="icon-btn" onclick="openSettings()">⚙️</button>
+            <button class="icon-btn" onclick="openCart()">
+                🛒 <span class="cart-badge" id="cart-badge" style="display:none;">0</span>
+            </button>
         </div>
-        <div class="field">
-          <label>العنوان <span class="req">*</span></label>
-          <input type="text" id="fAddress" placeholder="اكتب عنوانك بالتفصيل" required>
+    </header>
+
+    <!-- المحتوى -->
+    <main id="app-content">
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="ابحث عن أكلة..." id="search-input" onkeyup="filterProducts()">
         </div>
-        <div class="field">
-          <label>رقم العمارة <span class="opt">(اختياري)</span></label>
-          <input type="text" id="fBuilding" placeholder="مثال: عمارة 5 - الدور 3">
+
+        <div class="tabs-container" id="tabs-container"></div>
+        <div class="products-grid" id="products-grid"></div>
+    </main>
+
+    <!-- الطبقات الجانبية (السلة والإعدادات) -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- السلة -->
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h3>سلة الطلبات</h3>
+            <button class="icon-btn" onclick="closeAll()">✕</button>
         </div>
-        <div class="field">
-          <label>ملاحظات على الطلب <span class="opt">(اختياري)</span></label>
-          <textarea id="fNotes" placeholder="أي تفاصيل إضافية..."></textarea>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;">
+                <span>الإجمالي:</span>
+                <span style="color:var(--gold);" id="cart-total">0 جنيه</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">تأكيد الطلب</button>
         </div>
-        <div class="order-summary" id="orderSummary"></div>
-        <button type="submit" class="submit-btn">✅ تأكيد الطلب النهائي</button>
-      </form>
+    </aside>
+
+    <!-- الإعدادات -->
+    <aside class="settings-panel" id="settings-panel">
+        <div class="settings-header">
+            <h3>الإعدادات</h3>
+            <button class="icon-btn" onclick="closeAll()">✕</button>
+        </div>
+        
+        <!-- زرار التثبيت -->
+        <button class="install-btn" id="install-btn" onclick="installPWA()">📲 تثبيت التطبيق على جهازك</button>
+
+        <div class="setting-item">
+            <label>اللغة</label>
+            <div class="btn-group">
+                <button class="toggle-btn active" onclick="setLang('ar')">عربي</button>
+                <button class="toggle-btn" onclick="setLang('en')">English</button>
+            </div>
+        </div>
+
+        <div class="setting-item">
+            <label>المظهر</label>
+            <div class="btn-group">
+                <button class="toggle-btn active" onclick="setTheme('dark')">ليلي 🌙</button>
+                <button class="toggle-btn" onclick="setTheme('light')">نهاري ☀️</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- فورم الطلب -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-box">
+            <h3 style="text-align:center; margin-bottom:15px; color:var(--gold);">تفاصيل الطلب</h3>
+            <input type="text" id="order-name" placeholder="الاسم بالكامل *">
+            <input type="tel" id="order-phone" placeholder="رقم الموبايل *">
+            <input type="text" id="order-address" placeholder="العنوان بالتفصيل *">
+            <input type="text" id="order-building" placeholder="رقم العمارة (اختياري)">
+            <textarea id="order-notes" placeholder="ملاحظات (اختياري)" rows="2"></textarea>
+            <div style="display:flex; gap:10px; margin-top:15px;">
+                <button class="checkout-btn" style="background:var(--bg-card); color:var(--text); border:1px solid var(--border);" onclick="closeAll()">إلغاء</button>
+                <button class="checkout-btn" style="background:var(--success); color:#fff;" onclick="submitOrder()">إرسال الطلب</button>
+            </div>
+        </div>
     </div>
-  </div>
-</div>
 
-<!-- TOAST -->
-<div class="toast" id="toast">✅ تمت الإضافة للسلة</div>
+    <!-- التنبيهات -->
+    <div class="toast" id="toast">تمت الإضافة بنجاح</div>
 
-</div><!-- /#app -->
-
-<script src="script.js"></script>
+    <!-- JS File -->
+    <script src="script.js"></script>
 </body>
-  </html>
+</html>
