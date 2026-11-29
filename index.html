@@ -44,11 +44,45 @@
 
     <!-- Main Content -->
     <main id="app-content">
+        
+        <!-- Advertisement Banner (صورة البنر اللي انت رفعتها) -->
+        <a href="https://bio.site/mohamedali1" target="_blank" class="ad-banner" style="background-image: url('ad-banner.png.png'); background-size: cover; background-position: center; height: 120px; display: flex; align-items: center; justify-content: center; text-decoration: none; margin: 15px; border-radius: 14px; border: 1px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            <div style="background: rgba(0,0,0,0.6); padding: 8px 15px; border-radius: 8px; text-align: center;">
+                <h3 style="color: var(--gold); font-size: 1rem; margin-bottom: 4px;">✨ عايز موقع زي ده لمشروعك؟</h3>
+                <p style="color: #fff; font-size: 0.8rem;">تواصل معايا من هنا 🚀</p>
+            </div>
+        </a>
+
         <div class="search-container">
             <input type="text" class="search-box" placeholder="ابحث عن أكلة..." id="search-input" onkeyup="filterProducts()">
         </div>
         <div class="tabs-container" id="tabs-container"></div>
         <div class="products-grid" id="products-grid"></div>
+
+        <!-- Google Maps Section -->
+        <div class="map-section">
+            <h3 style="text-align:center; color:var(--gold); margin-bottom:10px;">📍 موقعنا على الخريطة</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13817.843910083578!2d31.3152257!3d30.0925502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583f5b7b8b7b7b%3A0x7b7b7b7b7b7b7b7b!2sZahraa%20El%20Asema%2C%20Al%20Marg%2C%20Cairo%20Governorate!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg" width="100%" height="250" style="border:0; border-radius: 14px;" allowfullscreen="" loading="lazy"></iframe>
+            <a href="https://maps.app.goo.gl/FdRptpDvYspwfEGLA" target="_blank" class="checkout-btn" style="display:block; text-align:center; margin-top:15px; text-decoration:none; line-height: 1.5;">فتح في تطبيق الخرائط 🗺️</a>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="reviews-section">
+            <h3 style="text-align:center; color:var(--gold); margin-bottom:15px;">⭐ آراء العملاء</h3>
+            <div class="review-form">
+                <div class="stars" id="star-rating">
+                    <span data-val="1">★</span>
+                    <span data-val="2">★</span>
+                    <span data-val="3">★</span>
+                    <span data-val="4">★</span>
+                    <span data-val="5">★</span>
+                </div>
+                <input type="text" id="review-name" placeholder="اسمك">
+                <textarea id="review-text" placeholder="اكتب رأيك هنا..." rows="2"></textarea>
+                <button class="checkout-btn" style="background:var(--gold); color:#000;" onclick="submitReview()">إرسال التقييم</button>
+            </div>
+            <div id="reviews-list" class="reviews-list"></div>
+        </div>
     </main>
 
     <!-- Overlay -->
@@ -112,10 +146,8 @@
         </div>
     </div>
 
-    <!-- Toast -->
     <div class="toast" id="toast">تمت الإضافة بنجاح</div>
 
-    <!-- JS -->
     <script src="script.js"></script>
 </body>
 </html>
