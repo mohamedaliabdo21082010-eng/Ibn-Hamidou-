@@ -13,9 +13,9 @@ const products = [
     { id: 1, cat: "fish", name: "سمك بلطي ني", price: 85, img: "https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?w=500&q=80", badge: "" },
     { id: 2, cat: "fish", name: "بلطي مشوي ردة", price: 120, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80", badge: "مميز" },
     { id: 3, cat: "fish", name: "بلطي زيت وليمون", price: 125, img: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=500&q=80", badge: "" },
-    { id: 4, cat: "fish", name: "سمك ماكريل ني", price: 230, img: "https://images.unsplash.com/photo-1534943274144-85ed2b32a0f1?w=500&q=80", badge: "" },
+    { id: 4, cat: "fish", name: "سمك ماكريل ني", price: 230, img: "https://images.unsplash.com/photo-1534043464124-3be32fe000c9?w=500&q=80", badge: "" },
     { id: 5, cat: "fish", name: "ماكريل مشوي", price: 260, img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=80", badge: "" },
-    { id: 6, cat: "fish", name: "سمك مكرونة ني", price: 170, img: "https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=500&q=80", badge: "" },
+    { id: 6, cat: "fish", name: "سمك مكرونة ني", price: 170, img: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&q=80", badge: "" },
     { id: 7, cat: "fish", name: "سمك مكرونة مقلي", price: 200, img: "https://images.unsplash.com/photo-1580959375944-abd7e991f971?w=500&q=80", badge: "" },
     { id: 8, cat: "fish", name: "سمك بوري ني", price: 190, img: "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=500&q=80", badge: "" },
     { id: 9, cat: "fish", name: "سمك بوري مشوي", price: 220, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80", badge: "" },
@@ -59,14 +59,12 @@ const products = [
 let cart = JSON.parse(localStorage.getItem('ihm_cart')) || [];
 let currentCat = 'all';
 let deferredPrompt;
-let selectedRating = 5;
 
 /* ================= INIT ================= */
 document.addEventListener('DOMContentLoaded', () => {
     renderTabs();
     renderProducts();
     updateCartUI();
-    renderReviews();
     
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
@@ -99,20 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => window.location.reload(true), 1000);
         };
     }
-
-    document.querySelectorAll('#star-rating span').forEach(star => {
-        star.addEventListener('click', (e) => {
-            const val = parseInt(e.target.getAttribute('data-val'));
-            selectedRating = val;
-            document.querySelectorAll('#star-rating span').forEach(s => {
-                s.classList.remove('active');
-                if (parseInt(s.getAttribute('data-val')) <= val) {
-                    s.classList.add('active');
-                }
-            });
-        });
-    });
-    document.querySelectorAll('#star-rating span').forEach(s => s.classList.add('active'));
 });
 
 function enterApp() {
@@ -120,6 +104,7 @@ function enterApp() {
     document.getElementById('app-content').classList.add('active');
 }
 
+/* ================= HEADER SCROLL ================= */
 let lastScroll = 0;
 window.addEventListener('scroll', () => {
     const header = document.getElementById('main-header');
@@ -132,6 +117,7 @@ window.addEventListener('scroll', () => {
     lastScroll = currentScroll;
 });
 
+/* ================= RENDER ================= */
 function renderTabs() {
     const container = document.getElementById('tabs-container');
     container.innerHTML = categories.map(c => 
@@ -167,6 +153,7 @@ function renderProducts() {
         <div class="card">
             <div class="card-img-box">
                 ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+                <!-- حطينا onerror هنا عشان لو الصورة باظت تظهر صورة تانية -->
                 <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80'">
             </div>
             <div class="card-info">
@@ -182,6 +169,7 @@ function filterProducts() {
     renderProducts();
 }
 
+/* ================= CART ================= */
 function addToCart(id) {
     const p = products.find(x => x.id === id);
     const existing = cart.find(x => x.id === id);
@@ -240,6 +228,7 @@ function changeQty(id, delta) {
 
 function saveCart() { localStorage.setItem('ihm_cart', JSON.stringify(cart)); }
 
+/* ================= PANELS ================= */
 function openCart() {
     document.getElementById('overlay').classList.add('active');
     document.getElementById('cart-panel').classList.add('active');
@@ -263,6 +252,7 @@ function openCheckout() {
     document.getElementById('checkout-modal').classList.add('active');
 }
 
+/* ================= ORDER ================= */
 function submitOrder() {
     const name = document.getElementById('order-name').value.trim();
     const phone = document.getElementById('order-phone').value.trim();
@@ -293,48 +283,7 @@ function submitOrder() {
     closeAll();
 }
 
-function submitReview() {
-    const name = document.getElementById('review-name').value.trim();
-    const text = document.getElementById('review-text').value.trim();
-    if (!name || !text) return showToast('يرجى كتابة اسمك وتعليقك', true);
-
-    const newReview = {
-        id: Date.now(), name: name, text: text, rating: selectedRating, date: new Date().toLocaleDateString('ar-EG')
-    };
-
-    let reviews = JSON.parse(localStorage.getItem('ihm_reviews')) || [];
-    reviews.push(newReview);
-    localStorage.setItem('ihm_reviews', JSON.stringify(reviews));
-
-    document.getElementById('review-name').value = '';
-    document.getElementById('review-text').value = '';
-    renderReviews();
-    showToast('✅ تم إضافة تقييمك بنجاح!');
-}
-
-function renderReviews() {
-    const container = document.getElementById('reviews-list');
-    if (!container) return;
-
-    let reviews = JSON.parse(localStorage.getItem('ihm_reviews')) || [];
-    
-    if (reviews.length === 0) {
-        container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">لا توجد تقييمات بعد. كن أول من يقيم!</p>';
-        return;
-    }
-
-    container.innerHTML = reviews.map(r => `
-        <div class="review-item">
-            <div class="r-header">
-                <span class="r-name">${r.name}</span>
-                <span>${r.date}</span>
-            </div>
-            <div class="r-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
-            <p class="r-text">${r.text}</p>
-        </div>
-    `).join('');
-}
-
+/* ================= SETTINGS ================= */
 function setTheme(mode) {
     const body = document.body;
     const btns = document.querySelectorAll('.setting-item:nth-child(3) .toggle-btn');
@@ -362,6 +311,7 @@ function setLang(lang) {
     }
 }
 
+/* ================= PWA INSTALL ================= */
 function installPWA() {
     if (deferredPrompt) {
         deferredPrompt.prompt();
@@ -376,6 +326,7 @@ function installPWA() {
     }
 }
 
+/* ================= TOAST ================= */
 let toastTimer;
 function showToast(msg, isError = false) {
     const t = document.getElementById('toast');
@@ -387,6 +338,7 @@ function showToast(msg, isError = false) {
     toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
+/* ================= LOAD SAVED THEME ================= */
 if (localStorage.getItem('ihm_theme') === 'light') {
     document.body.classList.add('light-mode');
-    }
+     }
