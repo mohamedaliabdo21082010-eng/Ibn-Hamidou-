@@ -9,7 +9,7 @@ const categories = [
 ];
 
 const products = [
-    // قسم الأسماك (غيرت الصور اللي كانت بتطلع غلط)
+    // قسم الأسماك
     { id: 1, cat: "fish", name: "سمك بلطي ني", price: 85, img: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=500&q=80", badge: "" },
     { id: 2, cat: "fish", name: "بلطي مشوي ردة", price: 120, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80", badge: "مميز" },
     { id: 3, cat: "fish", name: "بلطي زيت وليمون", price: 125, img: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=500&q=80", badge: "" },
@@ -98,11 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 });
-
-function enterApp() {
-    document.getElementById('intro-screen').classList.add('hidden');
-    document.getElementById('app-content').classList.add('active');
-}
 
 /* ================= HEADER SCROLL ================= */
 let lastScroll = 0;
@@ -340,4 +335,4 @@ function showToast(msg, isError = false) {
 /* ================= LOAD SAVED THEME ================= */
 if (localStorage.getItem('ihm_theme') === 'light') {
     document.body.classList.add('light-mode');
-    }
+}
