@@ -10,15 +10,15 @@ const categories = [
 
 const products = [
     // قسم الأسماك
-    { id: 1, cat: "fish", name: "سمك بلطي ني", price: 85, img: "https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=500&q=80", badge: "" },
+    { id: 1, cat: "fish", name: "سمك بلطي ني", price: 85, img: "https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?w=500&q=80", badge: "" },
     { id: 2, cat: "fish", name: "بلطي مشوي ردة", price: 120, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80", badge: "مميز" },
     { id: 3, cat: "fish", name: "بلطي زيت وليمون", price: 125, img: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=500&q=80", badge: "" },
-    { id: 4, cat: "fish", name: "سمك ماكريل ني", price: 230, img: "https://images.unsplash.com/photo-1611171711912-e3e3b7f1e6e8?w=500&q=80", badge: "" },
+    { id: 4, cat: "fish", name: "سمك ماكريل ني", price: 230, img: "https://images.unsplash.com/photo-1534943274144-85ed2b32a0f1?w=500&q=80", badge: "" },
     { id: 5, cat: "fish", name: "ماكريل مشوي", price: 260, img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=80", badge: "" },
-    { id: 6, cat: "fish", name: "سمك مكرونة ني", price: 170, img: "https://images.unsplash.com/photo-1534043464124-3be32fe000c9?w=500&q=80", badge: "" },
+    { id: 6, cat: "fish", name: "سمك مكرونة ني", price: 170, img: "https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=500&q=80", badge: "" },
     { id: 7, cat: "fish", name: "سمك مكرونة مقلي", price: 200, img: "https://images.unsplash.com/photo-1580959375944-abd7e991f971?w=500&q=80", badge: "" },
-    { id: 8, cat: "fish", name: "سمك بوري ني", price: 190, img: "https://images.unsplash.com/photo-1534043464124-3be32fe000c9?w=500&q=80", badge: "" },
-    { id: 9, cat: "fish", name: "سمك بوري مشوي", price: 220, img: "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=500&q=80", badge: "" },
+    { id: 8, cat: "fish", name: "سمك بوري ني", price: 190, img: "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=500&q=80", badge: "" },
+    { id: 9, cat: "fish", name: "سمك بوري مشوي", price: 220, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80", badge: "" },
     { id: 10, cat: "fish", name: "جمبري ني", price: 650, img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500&q=80", badge: "فاخر" },
     { id: 11, cat: "fish", name: "جمبري مشوي", price: 700, img: "https://images.unsplash.com/photo-1625943553852-781c6dd46faa?w=500&q=80", badge: "مميز" },
     
@@ -68,7 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCartUI();
     renderReviews();
     
-    // PWA Install Setup
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
@@ -76,11 +75,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if(btn) btn.style.display = 'block';
     });
 
-    // Service Worker Registration & Update Detection
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').then(reg => {
-            reg.update(); // فحص التحديثات
-            
+            reg.update();
             reg.addEventListener('updatefound', () => {
                 const newWorker = reg.installing;
                 newWorker.addEventListener('statechange', () => {
@@ -92,7 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }).catch(err => console.log('SW registration failed', err));
 
-        // Force Update Function
         window.forceUpdate = function() {
             showToast('جاري تحديث التطبيق...');
             navigator.serviceWorker.getRegistration().then(reg => {
@@ -104,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    // Stars Click
     document.querySelectorAll('#star-rating span').forEach(star => {
         star.addEventListener('click', (e) => {
             const val = parseInt(e.target.getAttribute('data-val'));
@@ -117,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
-    // تفعيل النجوم الافتراضية
     document.querySelectorAll('#star-rating span').forEach(s => s.classList.add('active'));
 });
 
@@ -126,7 +120,6 @@ function enterApp() {
     document.getElementById('app-content').classList.add('active');
 }
 
-/* ================= HEADER SCROLL ================= */
 let lastScroll = 0;
 window.addEventListener('scroll', () => {
     const header = document.getElementById('main-header');
@@ -139,7 +132,6 @@ window.addEventListener('scroll', () => {
     lastScroll = currentScroll;
 });
 
-/* ================= RENDER ================= */
 function renderTabs() {
     const container = document.getElementById('tabs-container');
     container.innerHTML = categories.map(c => 
@@ -175,7 +167,7 @@ function renderProducts() {
         <div class="card">
             <div class="card-img-box">
                 ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
-                <img src="${p.img}" alt="${p.name}" loading="lazy">
+                <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80'">
             </div>
             <div class="card-info">
                 <div class="card-title">${p.name}</div>
@@ -190,7 +182,6 @@ function filterProducts() {
     renderProducts();
 }
 
-/* ================= CART ================= */
 function addToCart(id) {
     const p = products.find(x => x.id === id);
     const existing = cart.find(x => x.id === id);
@@ -224,7 +215,7 @@ function updateCartUI() {
 
     itemsContainer.innerHTML = cart.map(item => `
         <div class="cart-item">
-            <img src="${item.img}" alt="${item.name}">
+            <img src="${item.img}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80'">
             <div class="cart-item-info">
                 <div class="cart-item-title">${item.name}</div>
                 <div class="cart-item-price">${item.price} ج × ${item.qty}</div>
@@ -249,7 +240,6 @@ function changeQty(id, delta) {
 
 function saveCart() { localStorage.setItem('ihm_cart', JSON.stringify(cart)); }
 
-/* ================= PANELS ================= */
 function openCart() {
     document.getElementById('overlay').classList.add('active');
     document.getElementById('cart-panel').classList.add('active');
@@ -273,7 +263,6 @@ function openCheckout() {
     document.getElementById('checkout-modal').classList.add('active');
 }
 
-/* ================= ORDER ================= */
 function submitOrder() {
     const name = document.getElementById('order-name').value.trim();
     const phone = document.getElementById('order-phone').value.trim();
@@ -304,7 +293,6 @@ function submitOrder() {
     closeAll();
 }
 
-/* ================= REVIEWS ================= */
 function submitReview() {
     const name = document.getElementById('review-name').value.trim();
     const text = document.getElementById('review-text').value.trim();
@@ -347,7 +335,6 @@ function renderReviews() {
     `).join('');
 }
 
-/* ================= SETTINGS ================= */
 function setTheme(mode) {
     const body = document.body;
     const btns = document.querySelectorAll('.setting-item:nth-child(3) .toggle-btn');
@@ -375,7 +362,6 @@ function setLang(lang) {
     }
 }
 
-/* ================= PWA INSTALL ================= */
 function installPWA() {
     if (deferredPrompt) {
         deferredPrompt.prompt();
@@ -390,7 +376,6 @@ function installPWA() {
     }
 }
 
-/* ================= TOAST ================= */
 let toastTimer;
 function showToast(msg, isError = false) {
     const t = document.getElementById('toast');
@@ -402,7 +387,6 @@ function showToast(msg, isError = false) {
     toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-/* ================= LOAD SAVED THEME ================= */
 if (localStorage.getItem('ihm_theme') === 'light') {
     document.body.classList.add('light-mode');
-                          }
+    }
