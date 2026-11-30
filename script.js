@@ -320,7 +320,7 @@ function installPWA() {
     }
 }
 
-/* ================= TOAST ================= */
+/* ================= TOAST (المعدل) ================= */
 let toastTimer;
 function showToast(msg, isError = false) {
     const t = document.getElementById('toast');
@@ -328,6 +328,14 @@ function showToast(msg, isError = false) {
     t.textContent = msg;
     t.style.background = isError ? 'var(--danger)' : 'var(--success)';
     t.classList.add('show');
+    
+    // الخاصية اللي طلبتها: لو الشخص داس على الرسالة تفتح السلة
+    t.onclick = () => {
+        openCart();
+        t.classList.remove('show'); // تخفي الرسالة بعد ما تفتح السلة
+    };
+    
+    // تختفي لوحدها بعد 3 ثواني
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
