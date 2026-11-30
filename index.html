@@ -2,564 +2,141 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أسماك ابن حميدو | Ibn Hamido Seafood</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أسماك ابن حميدو</title>
     
-    <!-- Google Fonts -->
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f0f13">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png.jpg.jpg">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        /* ================= VARIABLES ================= */
-        :root {
-            --navy: #0B2A4A;
-            --teal: #0F7C82;
-            --cream: #F8F4EA;
-            --coral: #FF6B4A;
-            --charcoal: #1F2933;
-            --gold: #C9A227;
-            --white: #FFFFFF;
-            
-            --font-ar: 'Cairo', sans-serif;
-            --font-en: 'Inter', sans-serif;
-            
-            --shadow-sm: 0 4px 15px rgba(0,0,0,0.05);
-            --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
-            --shadow-lg: 0 20px 40px rgba(11, 42, 74, 0.15);
-            
-            --radius: 20px;
-            --transition: all 0.3s ease;
-        }
-
-        /* ================= RESET & BASE ================= */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            text-decoration: none;
-            list-style: none;
-            outline: none;
-        }
-
-        body {
-            font-family: var(--font-ar);
-            background-color: var(--cream);
-            color: var(--charcoal);
-            line-height: 1.6;
-            overflow-x: hidden;
-            transition: var(--transition);
-        }
-
-        /* English Mode Overrides */
-        body.en-mode {
-            font-family: var(--font-en);
-            direction: ltr;
-        }
-
-        body.en-mode .ar-text { display: none; }
-        body:not(.en-mode) .en-text { display: none; }
-
-        img {
-            max-width: 100%;
-            display: block;
-            object-fit: cover;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* ================= TYPOGRAPHY ================= */
-        h1, h2, h3, h4 { font-weight: 800; color: var(--navy); }
-        .section-title {
-            text-align: center;
-            margin-bottom: 40px;
-            position: relative;
-        }
-        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
-        .section-title .divider {
-            width: 60px;
-            height: 3px;
-            background-color: var(--gold);
-            margin: 0 auto;
-            border-radius: 2px;
-        }
-        .section-title p {
-            color: var(--teal);
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-top: 10px;
-        }
-
-        /* ================= BUTTONS ================= */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 28px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: var(--transition);
-            border: none;
-        }
-        .btn-coral {
-            background-color: var(--coral);
-            color: var(--white);
-            box-shadow: 0 4px 15px rgba(255, 107, 74, 0.3);
-        }
-        .btn-coral:hover {
-            background-color: #e55a3a;
-            transform: translateY(-2px);
-        }
-        .btn-outline {
-            border: 2px solid var(--teal);
-            color: var(--teal);
-            background: transparent;
-        }
-        .btn-outline:hover {
-            background: var(--teal);
-            color: var(--white);
-        }
-
-        /* ================= HEADER ================= */
-        header {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            background: rgba(248, 244, 234, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.4s ease;
-        }
-        header.hide { transform: translateY(-100%); }
-        
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--navy);
-        }
-        .logo i { color: var(--teal); font-size: 2rem; }
-        
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-        .nav-links a {
-            color: var(--navy);
-            font-weight: 600;
-            transition: var(--transition);
-        }
-        .nav-links a:hover { color: var(--coral); }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        .lang-switch {
-            cursor: pointer;
-            font-weight: 700;
-            color: var(--teal);
-            padding: 5px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--teal);
-            transition: var(--transition);
-        }
-        .lang-switch:hover { background: var(--teal); color: var(--white); }
-        
-        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--navy); }
-
-        /* ================= HERO ================= */
-        .hero {
-            height: 100vh;
-            min-height: 600px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding-top: 80px;
-            background: linear-gradient(rgba(11, 42, 74, 0.7), rgba(11, 42, 74, 0.8)), url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
-        }
-        .hero-content { max-width: 800px; padding: 20px; z-index: 2; }
-        .hero h1 {
-            font-size: 4rem;
-            color: var(--white);
-            margin-bottom: 20px;
-            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
-        .hero p {
-            font-size: 1.3rem;
-            color: var(--cream);
-            margin-bottom: 40px;
-        }
-
-        /* ================= MENU CATEGORIES ================= */
-        .menu-categories {
-            padding: 80px 0;
-            background: var(--white);
-        }
-        .categories-grid {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .cat-card {
-            background: var(--cream);
-            padding: 20px 30px;
-            border-radius: var(--radius);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: var(--transition);
-            border: 1px solid transparent;
-        }
-        .cat-card:hover {
-            border-color: var(--teal);
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-md);
-        }
-        .cat-card i { font-size: 2rem; color: var(--teal); }
-        .cat-card span { font-weight: 700; color: var(--navy); }
-
-        /* ================= FRESH CATCH (CARDS) ================= */
-        .fresh-catch {
-            padding: 80px 0;
-        }
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .product-card {
-            background: var(--white);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-        }
-        .product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-5px); }
-        .product-img {
-            height: 220px;
-            width: 100%;
-            position: relative;
-        }
-        .product-info {
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .product-info h3 { font-size: 1.2rem; }
-        .product-price {
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: var(--teal);
-        }
-
-        /* ================= OFFERS (NAVY BG) ================= */
-        .offers {
-            background-color: var(--navy);
-            padding: 80px 0;
-            color: var(--white);
-        }
-        .offers .section-title h2, .offers .section-title p { color: var(--white); }
-        
-        .offer-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: var(--radius);
-            padding: 30px;
-            text-align: center;
-            position: relative;
-        }
-        .badge-coral {
-            background: var(--coral);
-            color: var(--white);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        .offer-card h3 { color: var(--white); margin-top: 15px; font-size: 1.5rem; }
-        .offer-card p { color: #ccc; margin-top: 10px; }
-
-        /* ================= GALLERY ================= */
-        .gallery { padding: 80px 0; }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 15px;
-        }
-        .gallery-grid img {
-            width: 100%;
-            height: 250px;
-            border-radius: 15px;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-        .gallery-grid img:hover { transform: scale(1.03); }
-
-        /* ================= ABOUT ================= */
-        .about { padding: 80px 0; background: var(--white); }
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-        .about-text h2 { font-size: 2.5rem; margin-bottom: 20px; }
-        .about-text p { color: var(--charcoal); font-size: 1.1rem; margin-bottom: 20px; }
-        .about-img img {
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-lg);
-        }
-
-        /* ================= REVIEWS ================= */
-        .reviews { padding: 80px 0; }
-        .review-card {
-            background: var(--white);
-            padding: 30px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-sm);
-            text-align: center;
-        }
-        .review-card .stars { color: var(--gold); margin-bottom: 15px; font-size: 1.2rem; }
-        .review-card p { font-style: italic; margin-bottom: 20px; }
-        .review-card h4 { color: var(--teal); }
-
-        /* ================= BRANCHES & FOOTER ================= */
-        .footer {
-            background: var(--navy);
-            color: var(--white);
-            padding: 60px 0 20px;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        .footer h3 { color: var(--gold); margin-bottom: 20px; font-size: 1.2rem; }
-        .footer p, .footer a { color: #b0c4de; margin-bottom: 10px; display: block; transition: var(--transition); }
-        .footer a:hover { color: var(--coral); }
-        .social-links { display: flex; gap: 15px; margin-top: 15px; }
-        .social-links a {
-            width: 40px; height: 40px;
-            display: flex; align-items: center; justify-content: center;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            color: var(--white);
-        }
-        .social-links a:hover { background: var(--coral); }
-        .footer-bottom {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            color: #8899a6;
-            font-size: 0.9rem;
-        }
-
-        /* ================= MOBILE STICKY BUTTON ================= */
-        .mobile-sticky-btn {
-            display: none;
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            z-index: 999;
-        }
-        .mobile-sticky-btn .btn {
-            width: 100%;
-            box-shadow: 0 10px 25px rgba(255, 107, 74, 0.4);
-        }
-
-        /* ================= RESPONSIVE ================= */
-        @media (max-width: 992px) {
-            .hero h1 { font-size: 3rem; }
-            .about-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
-            .mobile-menu-btn { display: block; }
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .hero p { font-size: 1rem; }
-            .header-actions .btn { display: none; }
-            .mobile-sticky-btn { display: block; }
-            .section-title h2 { font-size: 2rem; }
-        }
-    </style>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header id="main-header">
-        <div class="container header-content">
-            <div class="logo">
-                <i class="fas fa-fish"></i>
-                <span>ابن حميدو</span>
-            </div>
-            
-            <nav class="nav-links">
-                <a href="#menu" class="ar-text">المنيو</a>
-                <a href="#menu" class="en-text">Menu</a>
-                
-                <a href="#offers" class="ar-text">العروض</a>
-                <a href="#offers" class="en-text">Offers</a>
-                
-                <a href="#branches" class="ar-text">الفروع</a>
-                <a href="#branches" class="en-text">Branches</a>
-                
-                <a href="#contact" class="ar-text">تواصل معنا</a>
-                <a href="#contact" class="en-text">Contact</a>
-            </nav>
+    <!-- Intro Screen -->
+    <div id="intro-screen">
+        <img src="logo.png.jpg.jpg" class="intro-logo" alt="Logo" onerror="this.src='icon-512.png.jpg.jpg'">
+        
+        <!-- زرار التحديث (مخفي دايماً لحد ما يكتشف تحديث) -->
+        <button class="enter-btn" id="update-btn" onclick="forceUpdate()" style="display: none; background: #10b981; margin-bottom: 15px; align-items: center; gap: 10px; font-size: 1rem; padding: 12px 30px;">
+            <span>🔄 تحديث التطبيق لأحدث نسخة</span>
+        </button>
 
-            <div class="header-actions">
-                <div class="lang-switch" onclick="toggleLang()">
-                    <span class="ar-text">EN</span>
-                    <span class="en-text">عربي</span>
-                </div>
-                <a href="#reservation" class="btn btn-coral">
-                    <span class="ar-text">احجز طاولة</span>
-                    <span class="en-text">Book a Table</span>
-                </a>
-                <i class="fas fa-bars mobile-menu-btn"></i>
-            </div>
+        <!-- زرار الدخول -->
+        <button class="enter-btn" onclick="enterApp()">ادخل المطعم</button>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header" id="main-header">
+        <div class="header-right">
+            <img src="icon-192.png.jpg.jpg" class="header-logo-img" alt="Logo" onerror="this.src='logo.png.jpg.jpg'">
+            <span class="header-title">ابن حميدو</span>
+        </div>
+        <div class="header-left">
+            <button class="icon-btn" onclick="openSettings()">⚙️</button>
+            <button class="icon-btn" onclick="openCart()">
+                🛒 <span class="cart-badge" id="cart-badge" style="display:none;">0</span>
+            </button>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1 class="ar-text">طعم البحر الطازج.. في كل طبق</h1>
-            <h1 class="en-text">Fresh Ocean Taste.. In Every Bite</h1>
-            
-            <p class="ar-text">استمتع بأشهى المأكولات البحرية والأسماك الطازجة يومياً في أجواء عائلية فاخرة.</p>
-            <p class="en-text">Enjoy the finest seafood and fresh fish daily in a luxurious family atmosphere.</p>
-            
-            <a href="#reservation" class="btn btn-coral" style="font-size: 1.2rem; padding: 15px 40px;">
-                <span class="ar-text">احجز طاولتك الآن <i class="fas fa-arrow-left"></i></span>
-                <span class="en-text">Book Your Table Now <i class="fas fa-arrow-right"></i></span>
-            </a>
+    <!-- Main Content -->
+    <main id="app-content">
+        
+        <!-- Advertisement Banner -->
+        <a href="https://bio.site/mohamedali1" target="_blank" class="ad-banner" style="background-image: url('ad-banner.png.png'); background-size: cover; background-position: center; height: 120px; display: flex; align-items: center; justify-content: center; text-decoration: none; margin: 15px; border-radius: 14px; border: 1px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            <div style="background: rgba(0,0,0,0.6); padding: 8px 15px; border-radius: 8px; text-align: center;">
+                <h3 style="color: var(--gold); font-size: 1rem; margin-bottom: 4px;">✨ عايز موقع زي ده لمشروعك؟</h3>
+                <p style="color: #fff; font-size: 0.8rem;">تواصل معايا من هنا 🚀</p>
+            </div>
+        </a>
+
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="ابحث عن أكلة..." id="search-input" onkeyup="filterProducts()">
         </div>
-    </section>
+        <div class="tabs-container" id="tabs-container"></div>
+        <div class="products-grid" id="products-grid"></div>
 
-    <!-- Menu Categories -->
-    <section class="menu-categories" id="menu">
-        <div class="container">
-            <div class="section-title">
-                <h2 class="ar-text">تصفح المنيو</h2>
-                <h2 class="en-text">Browse Menu</h2>
-                <div class="divider"></div>
-            </div>
-            
-            <div class="categories-grid">
-                <div class="cat-card">
-                    <i class="fas fa-fish"></i>
-                    <span class="ar-text">أسماك</span><span class="en-text">Fish</span>
-                </div>
-                <div class="cat-card">
-                    <i class="fas fa-fire"></i>
-                    <span class="ar-text">مشويات بحرية</span><span class="en-text">Grilled Seafood</span>
-                </div>
-                <div class="cat-card">
-                    <i class="fas fa-drumstick-bite"></i>
-                    <span class="ar-text">مقليات</span><span class="en-text">Fried</span>
-                </div>
-                <div class="cat-card">
-                    <i class="fas fa-shrimp"></i>
-                    <span class="ar-text">جمبري</span><span class="en-text">Shrimp</span>
-                </div>
-                <div class="cat-card">
-                    <i class="fas fa-spider"></i>
-                    <span class="ar-text">كابوريا</span><span class="en-text">Crab</span>
-                </div>
-                <div class="cat-card">
-                    <i class="fas fa-bowl-food"></i>
-                    <span class="ar-text">شوربة وسلطات</span><span class="en-text">Soups & Salads</span>
-                </div>
-            </div>
+        <!-- Google Maps Section -->
+        <div class="map-section">
+            <h3 style="text-align:center; color:var(--gold); margin-bottom:10px;">📍 موقعنا على الخريطة</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13817.843910083578!2d31.3152257!3d30.0925502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583f5b7b8b7b7b%3A0x7b7b7b7b7b7b7b7b!2sZahraa%20El%20Asema%2C%20Al%20Marg%2C%20Cairo%20Governorate!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg" width="100%" height="250" style="border:0; border-radius: 14px;" allowfullscreen="" loading="lazy"></iframe>
+            <a href="https://maps.app.goo.gl/FdRptpDvYspwfEGLA" target="_blank" class="checkout-btn" style="display:block; text-align:center; margin-top:15px; text-decoration:none; line-height: 1.5;">فتح في تطبيق الخرائط 🗺️</a>
         </div>
-    </section>
+    </main>
 
-    <!-- Fresh Catch Today -->
-    <section class="fresh-catch">
-        <div class="container">
-            <div class="section-title">
-                <h2 class="ar-text">صيد اليوم الطازج</h2>
-                <h2 class="en-text">Today's Fresh Catch</h2>
-                <div class="divider"></div>
-                <p class="ar-text">يتم اختياره بعناية من البحر إلى طاولتك</p>
-                <p class="en-text">Carefully selected from the sea to your table</p>
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- Cart Panel -->
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h3>سلة الطلبات</h3>
+            <button class="icon-btn" onclick="closeAll()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;">
+                <span>الإجمالي:</span>
+                <span style="color:var(--gold);" id="cart-total">0 جنيه</span>
             </div>
+            <button class="checkout-btn" onclick="openCheckout()">تأكيد الطلب</button>
+        </div>
+    </aside>
 
-            <div class="grid-3">
-                <!-- Card 1 -->
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1534043464124-3be32fe000c9?q=80&w=600&auto=format&fit=crop" class="product-img" alt="Sea Bass">
-                    <div class="product-info">
-                        <div>
-                            <h3 class="ar-text">قاروص مشوي</h3>
-                            <h3 class="en-text">Grilled Sea Bass</h3>
-                        </div>
-                        <span class="product-price">350 EGP</span>
-                    </div>
-                </div>
-                <!-- Card 2 -->
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?q=80&w=600&auto=format&fit=crop" class="product-img" alt="Shrimp">
-                    <div class="product-info">
-                        <div>
-                            <h3 class="ar-text">جمبري جامبو</h3>
-                            <h3 class="en-text">Jumbo Shrimp</h3>
-                        </div>
-                        <span class="product-price">650 EGP</span>
-                    </div>
-                </div>
-                <!-- Card 3 -->
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1611171711912-e3e3b7f1e6e8?q=80&w=600&auto=format&fit=crop" class="product-img" alt="Mackerel">
-                    <div class="product-info">
-                        <div>
-                            <h3 class="ar-text">ماكريل مقلي</h3>
-                            <h3 class="en-text">Fried Mackerel</h3>
-                        </div>
-                        <span class="product-price">180 EGP</span>
-                    </div>
-                </div>
+    <!-- Settings Panel -->
+    <aside class="settings-panel" id="settings-panel">
+        <div class="settings-header">
+            <h3>الإعدادات</h3>
+            <button class="icon-btn" onclick="closeAll()">✕</button>
+        </div>
+        
+        <button class="install-btn" id="install-btn" onclick="installPWA()">📲 تثبيت التطبيق</button>
+
+        <div class="setting-item">
+            <label>اللغة</label>
+            <div class="btn-group">
+                <button class="toggle-btn active" onclick="setLang('ar')">عربي</button>
+                <button class="toggle-btn" onclick="setLang('en')">English</button>
             </div>
         </div>
-    </section>
 
-    <!-- Offers -->
-    <section class="offers" id="offers">
-        <div class="container">
-            <div class="section-title">
-                <h2 class="ar-te
+        <div class="setting-item">
+            <label>المظهر</label>
+            <div class="btn-group">
+                <button class="toggle-btn active" onclick="setTheme('dark')">ليلي 🌙</button>
+                <button class="toggle-btn" onclick="setTheme('light')">نهاري ☀️</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-box">
+            <h3 style="text-align:center; margin-bottom:15px; color:var(--gold);">تفاصيل الطلب</h3>
+            <input type="text" id="order-name" placeholder="الاسم بالكامل *">
+            <input type="tel" id="order-phone" placeholder="رقم الموبايل *">
+            <input type="text" id="order-address" placeholder="العنوان بالتفصيل *">
+            <input type="text" id="order-building" placeholder="رقم العمارة (اختياري)">
+            <textarea id="order-notes" placeholder="ملاحظات (اختياري)" rows="2"></textarea>
+            <div style="display:flex; gap:10px; margin-top:15px;">
+                <button class="checkout-btn" style="background:var(--bg-card); color:var(--text); border:1px solid var(--border);" onclick="closeAll()">إلغاء</button>
+                <button class="checkout-btn" style="background:var(--success); color:#fff;" onclick="submitOrder()">إرسال الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">تمت الإضافة بنجاح</div>
+
+    <script src="script.js"></script>
+</body>
+        </html>
