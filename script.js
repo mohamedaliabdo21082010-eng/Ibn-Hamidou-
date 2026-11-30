@@ -1,3 +1,4 @@
+/* ================= DATA ================= */
 const categories = [
     { id: "all", name: "الكل" },
     { id: "fish", name: "أسماك" },
@@ -8,6 +9,7 @@ const categories = [
 ];
 
 const products = [
+    // قسم الأسماك
     { id: 1, cat: "fish", name: "سمك بلطي ني", price: 85, img: "https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=500&q=80", badge: "" },
     { id: 2, cat: "fish", name: "بلطي مشوي ردة", price: 120, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80", badge: "مميز" },
     { id: 3, cat: "fish", name: "بلطي زيت وليمون", price: 125, img: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=500&q=80", badge: "" },
@@ -19,26 +21,36 @@ const products = [
     { id: 9, cat: "fish", name: "سمك بوري مشوي", price: 220, img: "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=500&q=80", badge: "" },
     { id: 10, cat: "fish", name: "جمبري ني", price: 650, img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500&q=80", badge: "فاخر" },
     { id: 11, cat: "fish", name: "جمبري مشوي", price: 700, img: "https://images.unsplash.com/photo-1625943553852-781c6dd46faa?w=500&q=80", badge: "مميز" },
+    
+    // قسم الشرقاوي
     { id: 12, cat: "sharkawy", name: "كبدة بالردة - الكيلو", price: 460, img: "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=500&q=80", badge: "الأشهر" },
     { id: 13, cat: "sharkawy", name: "فيليه مقلي/مشوي - الكيلو", price: 460, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80", badge: "" },
+    
+    // السندوتشات
     { id: 14, cat: "sandwiches", name: "سندوتش جمبري (عادي)", price: 50, img: "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=500&q=80", badge: "" },
     { id: 15, cat: "sandwiches", name: "سندوتش جمبري (وسط)", price: 60, img: "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=500&q=80", badge: "" },
     { id: 16, cat: "sandwiches", name: "سندوتش جمبري (كبير)", price: 70, img: "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=500&q=80", badge: "" },
     { id: 17, cat: "sandwiches", name: "سندوتش جمبري (سوبر)", price: 100, img: "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=500&q=80", badge: "" },
+    
     { id: 18, cat: "sandwiches", name: "سندوتش كبدة (عادي)", price: 30, img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=80", badge: "" },
     { id: 19, cat: "sandwiches", name: "سندوتش كبدة (وسط)", price: 35, img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=80", badge: "" },
     { id: 20, cat: "sandwiches", name: "سندوتش كبدة (كبير)", price: 40, img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=80", badge: "" },
     { id: 21, cat: "sandwiches", name: "سندوتش كبدة (سوبر)", price: 50, img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=80", badge: "" },
+    
     { id: 22, cat: "sandwiches", name: "سندوتش فيليه (عادي)", price: 40, img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=500&q=80", badge: "" },
     { id: 23, cat: "sandwiches", name: "سندوتش فيليه (وسط)", price: 45, img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=500&q=80", badge: "" },
     { id: 24, cat: "sandwiches", name: "سندوتش فيليه (كبير)", price: 50, img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=500&q=80", badge: "" },
     { id: 25, cat: "sandwiches", name: "سندوتش فيليه (سوبر)", price: 60, img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=500&q=80", badge: "" },
+    
+    // الوجبات
     { id: 26, cat: "meals", name: "وجبة كبدة", price: 100, img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80", badge: "" },
     { id: 27, cat: "meals", name: "وجبة فيليه (عادي)", price: 100, img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=80", badge: "" },
     { id: 28, cat: "meals", name: "وجبة فيليه (مضاعف)", price: 120, img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=80", badge: "" },
     { id: 29, cat: "meals", name: "وجبة جمبري (عادي)", price: 100, img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500&q=80", badge: "" },
     { id: 30, cat: "meals", name: "وجبة جمبري (وسط)", price: 125, img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500&q=80", badge: "" },
     { id: 31, cat: "meals", name: "وجبة جمبري (كبير)", price: 150, img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500&q=80", badge: "" },
+    
+    // الرز
     { id: 32, cat: "rice", name: "رز صيادية (عادي)", price: 25, img: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=500&q=80", badge: "" },
     { id: 33, cat: "rice", name: "رز صيادية (وسط)", price: 30, img: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=500&q=80", badge: "" },
     { id: 34, cat: "rice", name: "رز صيادية (كبير)", price: 40, img: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=500&q=80", badge: "" }
@@ -49,12 +61,14 @@ let currentCat = 'all';
 let deferredPrompt;
 let selectedRating = 5;
 
+/* ================= INIT ================= */
 document.addEventListener('DOMContentLoaded', () => {
     renderTabs();
     renderProducts();
     updateCartUI();
     renderReviews();
     
+    // PWA Install Setup
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
@@ -62,10 +76,35 @@ document.addEventListener('DOMContentLoaded', () => {
         if(btn) btn.style.display = 'block';
     });
 
+    // Service Worker Registration & Update Detection
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed', err));
+        navigator.serviceWorker.register('sw.js').then(reg => {
+            reg.update(); // فحص التحديثات
+            
+            reg.addEventListener('updatefound', () => {
+                const newWorker = reg.installing;
+                newWorker.addEventListener('statechange', () => {
+                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                        const updateBtn = document.getElementById('update-btn');
+                        if(updateBtn) updateBtn.style.display = 'flex';
+                    }
+                });
+            });
+        }).catch(err => console.log('SW registration failed', err));
+
+        // Force Update Function
+        window.forceUpdate = function() {
+            showToast('جاري تحديث التطبيق...');
+            navigator.serviceWorker.getRegistration().then(reg => {
+                if (reg && reg.waiting) {
+                    reg.waiting.postMessage({ action: 'skipWaiting' });
+                }
+            });
+            setTimeout(() => window.location.reload(true), 1000);
+        };
     }
 
+    // Stars Click
     document.querySelectorAll('#star-rating span').forEach(star => {
         star.addEventListener('click', (e) => {
             const val = parseInt(e.target.getAttribute('data-val'));
@@ -78,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
+    // تفعيل النجوم الافتراضية
     document.querySelectorAll('#star-rating span').forEach(s => s.classList.add('active'));
 });
 
@@ -86,6 +126,7 @@ function enterApp() {
     document.getElementById('app-content').classList.add('active');
 }
 
+/* ================= HEADER SCROLL ================= */
 let lastScroll = 0;
 window.addEventListener('scroll', () => {
     const header = document.getElementById('main-header');
@@ -98,6 +139,7 @@ window.addEventListener('scroll', () => {
     lastScroll = currentScroll;
 });
 
+/* ================= RENDER ================= */
 function renderTabs() {
     const container = document.getElementById('tabs-container');
     container.innerHTML = categories.map(c => 
@@ -144,13 +186,17 @@ function renderProducts() {
     `).join('');
 }
 
-function filterProducts() { renderProducts(); }
+function filterProducts() {
+    renderProducts();
+}
 
+/* ================= CART ================= */
 function addToCart(id) {
     const p = products.find(x => x.id === id);
     const existing = cart.find(x => x.id === id);
     if (existing) { existing.qty++; } 
     else { cart.push({ ...p, qty: 1 }); }
+    
     saveCart();
     updateCartUI();
     showToast('تمت الإضافة للسلة');
@@ -163,6 +209,7 @@ function updateCartUI() {
         badge.textContent = totalCount;
         badge.style.display = totalCount > 0 ? 'flex' : 'none';
     }
+
     const totalPrice = cart.reduce((s, x) => s + (x.price * x.qty), 0);
     const totalEl = document.getElementById('cart-total');
     if (totalEl) totalEl.textContent = totalPrice + ' جنيه';
@@ -202,6 +249,7 @@ function changeQty(id, delta) {
 
 function saveCart() { localStorage.setItem('ihm_cart', JSON.stringify(cart)); }
 
+/* ================= PANELS ================= */
 function openCart() {
     document.getElementById('overlay').classList.add('active');
     document.getElementById('cart-panel').classList.add('active');
@@ -225,6 +273,7 @@ function openCheckout() {
     document.getElementById('checkout-modal').classList.add('active');
 }
 
+/* ================= ORDER ================= */
 function submitOrder() {
     const name = document.getElementById('order-name').value.trim();
     const phone = document.getElementById('order-phone').value.trim();
@@ -255,6 +304,7 @@ function submitOrder() {
     closeAll();
 }
 
+/* ================= REVIEWS ================= */
 function submitReview() {
     const name = document.getElementById('review-name').value.trim();
     const text = document.getElementById('review-text').value.trim();
@@ -297,6 +347,7 @@ function renderReviews() {
     `).join('');
 }
 
+/* ================= SETTINGS ================= */
 function setTheme(mode) {
     const body = document.body;
     const btns = document.querySelectorAll('.setting-item:nth-child(3) .toggle-btn');
@@ -324,6 +375,7 @@ function setLang(lang) {
     }
 }
 
+/* ================= PWA INSTALL ================= */
 function installPWA() {
     if (deferredPrompt) {
         deferredPrompt.prompt();
@@ -338,6 +390,7 @@ function installPWA() {
     }
 }
 
+/* ================= TOAST ================= */
 let toastTimer;
 function showToast(msg, isError = false) {
     const t = document.getElementById('toast');
@@ -349,29 +402,7 @@ function showToast(msg, isError = false) {
     toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-/* ================= FORCE UPDATE ================= */
-function forceUpdate() {
-    showToast('جاري تحديث التطبيق...');
-    
-    if ('serviceWorker' in navigator) {
-        caches.keys().then((names) => {
-            for (let name of names) {
-                caches.delete(name);
-            }
-        }).then(() => {
-            navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                for(let registration of registrations) {
-                    registration.unregister();
-                }
-            }).then(() => {
-                window.location.reload(true);
-            });
-        });
-    } else {
-        window.location.reload(true);
-    }
-}
-
+/* ================= LOAD SAVED THEME ================= */
 if (localStorage.getItem('ihm_theme') === 'light') {
     document.body.classList.add('light-mode');
-     }
+                          }
