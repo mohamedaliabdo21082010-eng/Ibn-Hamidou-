@@ -62,27 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if(btn) btn.style.display = 'block';
     });
 
-    // تفعيل التحديث التلقائي للتطبيق
     if ('serviceWorker' in navigator) {
-        let refreshing = false;
-        navigator.serviceWorker.register('sw.js').then(reg => {
-            reg.addEventListener('updatefound', () => {
-                const newWorker = reg.installing;
-                newWorker.addEventListener('statechange', () => {
-                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                        if(confirm('تم تحديث التطبيق! هل تريد إعادة التشغيل لرؤية التغييرات؟')) {
-                            window.location.reload();
-                        }
-                    }
-                });
-            });
-        }).catch(err => console.log('SW registration failed', err));
-        
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (refreshing) return;
-            refreshing = true;
-            window.location.reload();
-        });
+        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed', err));
     }
 
     document.querySelectorAll('#star-rating span').forEach(star => {
@@ -368,6 +349,29 @@ function showToast(msg, isError = false) {
     toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
+/* ================= FORCE UPDATE ================= */
+function forceUpdate() {
+    showToast('جاري تحديث التطبيق...');
+    
+    if ('serviceWorker' in navigator) {
+        caches.keys().then((names) => {
+            for (let name of names) {
+                caches.delete(name);
+            }
+        }).then(() => {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                for(let registration of registrations) {
+                    registration.unregister();
+                }
+            }).then(() => {
+                window.location.reload(true);
+            });
+        });
+    } else {
+        window.location.reload(true);
+    }
+}
+
 if (localStorage.getItem('ihm_theme') === 'light') {
     document.body.classList.add('light-mode');
-                }
+     }
