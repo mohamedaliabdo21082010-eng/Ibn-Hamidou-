@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ibn-hamido-v4'; // غيرنا الرقم لـ 4 عشان يجبره يدور على تحديث
+const CACHE_NAME = 'ibn-hamido-v5'; // غيرت الرقم ده عشان يجبر التطبيق يقرا الكود الجديد
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,6 @@ const ASSETS = [
 
 // تثبيت الـ Service Worker
 self.addEventListener('install', (e) => {
-  // بنستخدم skipWaiting عشان التحديث يشتغل فوراً من غير ما يقفل التطبيق
   self.skipWaiting(); 
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -37,23 +36,21 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// جلب الملفات (لو في نت يجيب الجديد ويحدث الكاش، لو مفيش نت يجيب من الكاش)
+// جلب الملفات
 self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(e.request).then((response) => {
-      // تحديث الكاش بالنسخة الجديدة لو النت شغال
       return caches.open(CACHE_NAME).then((cache) => {
         cache.put(e.request, response.clone());
         return response;
       });
     }).catch(() => {
-      // لو النت فصل، هات النسخة المحفوظة
       return caches.match(e.request);
     })
   );
 });
 
-// استقبال أمر التحديث من ملف script.js
+// استقبال أمر التحديث
 self.addEventListener('message', (event) => {
   if (event.data && event.data.action === 'skipWaiting') {
     self.skipWaiting();
