@@ -88,10 +88,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+/* ================= ENTER APP (تلقائي) ================= */
 function enterApp() {
     document.getElementById('intro-screen').classList.add('hidden');
     document.getElementById('app-content').classList.add('active');
 }
+
+// تشغيل الدخول التلقائي بعد ثانيتين (2000 مللي ثانية)
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        enterApp();
+    }, 2000);
+});
 
 /* ================= HEADER SCROLL ================= */
 let lastScroll = 0;
@@ -314,7 +322,7 @@ function installPWA() {
     }
 }
 
-/* ================= TOAST (المعدل) ================= */
+/* ================= TOAST ================= */
 let toastTimer;
 function showToast(msg, isError = false) {
     const t = document.getElementById('toast');
@@ -323,13 +331,11 @@ function showToast(msg, isError = false) {
     t.style.background = isError ? 'var(--danger)' : 'var(--success)';
     t.classList.add('show');
     
-    // لو الشخص داس على الرسالة تفتح السلة
     t.onclick = () => {
         openCart();
         t.classList.remove('show');
     };
     
-    // تختفي لوحدها بعد 3 ثواني
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
